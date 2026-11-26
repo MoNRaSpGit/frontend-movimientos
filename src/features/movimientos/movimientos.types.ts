@@ -26,6 +26,8 @@ export type MovimientosDetailItem = {
   time: string;
   label: string;
   detail: string;
+  // "credito": venta fiada, se muestra con otro color.
+  kind?: "credito";
 };
 
 export type MovimientosDetail = {

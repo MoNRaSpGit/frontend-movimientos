@@ -225,7 +225,7 @@ export function MovimientosApp() {
         {detailItems && detailItems.length > 0 && (
           <ul className="mov-detail-list">
             {detailItems.map((item, index) => (
-              <li key={index} className="mov-detail-item">
+              <li key={index} className={item.kind === "credito" ? "mov-detail-item mov-detail-item--credito" : "mov-detail-item"}>
                 <div className="mov-detail-item__top">
                   <span className="mov-detail-item__label">{item.label}</span>
                   <span className="mov-detail-item__time">{item.time}</span>

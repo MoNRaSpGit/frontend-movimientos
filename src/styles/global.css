@@ -172,6 +172,21 @@ input {
   line-height: 1.4;
 }
 
+/* Ventas a credito (26/11/2026): recuadro ambar para que salten a la vista. */
+.mov-detail-item--credito {
+  border: 2px solid #f59e0b;
+  background: #33270d;
+}
+
+.mov-detail-item--credito .mov-detail-item__label {
+  color: #fbbf24;
+}
+
+.mov-detail-item--credito .mov-detail-item__text {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
 /* "Ver todos juntos" en la eleccion de cliente (Gym, 23/10/2026). */
 .mov-all-button {
   margin-top: 16px;
