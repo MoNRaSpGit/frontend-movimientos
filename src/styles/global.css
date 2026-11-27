@@ -136,46 +136,41 @@ ul {
   cursor: pointer;
 }
 
-/* Tarjetas con movimiento */
+/* Tarjetas con movimiento: nombre y un renglon */
 .mov-cards {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .mov-card {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
-  overflow: hidden;
-}
-
-.mov-card.has-new {
-  border-color: var(--color-accent);
-}
-
-.mov-card__main {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-  padding: 14px 16px;
-  border: none;
-  background: none;
   text-align: left;
 }
 
 .mov-card__head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .mov-card__name {
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .mov-badge {
-  padding: 2px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
   border-radius: 999px;
   background: var(--color-danger);
   color: #fff;
@@ -183,46 +178,35 @@ ul {
   font-weight: 800;
 }
 
-.mov-card__count {
+.mov-card__last {
   margin-left: auto;
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 0.8rem;
   color: var(--color-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.mov-card__last {
-  margin-top: -6px;
-  font-size: 0.82rem;
+.mov-card__summary {
+  font-size: 0.9rem;
   color: var(--color-muted);
 }
 
-.mov-card__clients {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0 16px 14px;
+.mov-part + .mov-part::before {
+  content: " · ";
+  color: var(--color-muted);
 }
 
-.mov-card__clients button {
-  min-height: 38px;
-  padding: 0 14px;
-  border: 1px solid var(--color-accent);
-  border-radius: 999px;
-  background: rgba(129, 140, 248, 0.12);
-  font-weight: 600;
+.mov-part--credito {
+  color: var(--color-warn);
+}
+
+.mov-part--referido {
+  color: #f0abfc;
 }
 
 /* Etiquetas de accion */
-.mov-chips,
 .mov-filters {
   display: flex;
-  flex-wrap: wrap;
   gap: 6px;
-}
-
-.mov-chips:empty {
-  display: none;
 }
 
 .mov-chip {
@@ -237,20 +221,15 @@ ul {
   margin-left: 3px;
 }
 
-.mov-chip--credito {
-  border-color: #f59e0b;
-  background: #33270d;
-  color: #fde68a;
-}
-
-.mov-chip--referido {
-  border-color: #d946ef;
-  background: #2e0f35;
-  color: #f5d0fe;
-}
-
 .mov-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
   margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.mov-filters .mov-chip {
+  flex: none;
 }
 
 .mov-filters .mov-chip {
@@ -303,8 +282,8 @@ ul {
 
 .mov-referral {
   display: block;
-  padding: 8px 10px;
-  border: 2px solid #d946ef;
+  padding: 6px 10px;
+  border: 1px solid #d946ef;
   border-radius: 10px;
   background: #2e0f35;
   color: #f5d0fe;
@@ -318,12 +297,22 @@ ul {
 
 /* Proyectos quietos */
 .mov-section {
-  margin: 24px 0 8px;
+  display: block;
+  width: 100%;
+  margin: 18px 0 8px;
+  padding: 10px 2px;
+  border: none;
+  background: none;
+  text-align: left;
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+.mov-quiet[hidden] {
+  display: none;
 }
 
 .mov-quiet {
