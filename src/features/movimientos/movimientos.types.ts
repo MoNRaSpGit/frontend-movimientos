@@ -22,6 +22,12 @@ export type MovimientosAppSummary = {
   visitStats?: { visits: number; views: number; carts: number; whatsapp: number };
   // Solo QQ: derivados desde la web de Logic Lab.
   referrals?: { visits: number; whatsapp: number };
+  // Que paso en el dia, agrupado por accion.
+  breakdown?: { label: string; count: number; kind?: MovimientosDetailItem["kind"] }[];
+  // Ultimo movimiento de siempre (ISO).
+  lastAt?: string | null;
+  // El servidor no pudo leer este proyecto.
+  unavailable?: boolean;
 };
 
 export type MovimientosDetailItem = {
