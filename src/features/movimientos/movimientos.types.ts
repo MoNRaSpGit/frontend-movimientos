@@ -20,14 +20,16 @@ export type MovimientosAppSummary = {
   // Solo QQ: visitas de hoy al catalogo.
   visitsToday?: number;
   visitStats?: { visits: number; views: number; carts: number; whatsapp: number };
+  // Solo QQ: derivados desde la web de Logic Lab.
+  referrals?: { visits: number; whatsapp: number };
 };
 
 export type MovimientosDetailItem = {
   time: string;
   label: string;
   detail: string;
-  // "credito": venta fiada, se muestra con otro color.
-  kind?: "credito";
+  // "credito": venta fiada. "referido": posible venta nuestra en Qq. Se resaltan.
+  kind?: "credito" | "referido";
 };
 
 export type MovimientosDetail = {

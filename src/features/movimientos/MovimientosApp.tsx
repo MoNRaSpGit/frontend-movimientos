@@ -225,7 +225,7 @@ export function MovimientosApp() {
         {detailItems && detailItems.length > 0 && (
           <ul className="mov-detail-list">
             {detailItems.map((item, index) => (
-              <li key={index} className={item.kind === "credito" ? "mov-detail-item mov-detail-item--credito" : "mov-detail-item"}>
+              <li key={index} className={item.kind ? `mov-detail-item mov-detail-item--${item.kind}` : "mov-detail-item"}>
                 <div className="mov-detail-item__top">
                   <span className="mov-detail-item__label">{item.label}</span>
                   <span className="mov-detail-item__time">{item.time}</span>
@@ -265,6 +265,11 @@ export function MovimientosApp() {
               <button type="button" className="mov-app-card" onClick={() => handleOpenApp(app)}>
                 <span className="mov-app-card__label">{app.label}</span>
                 {visibleBadgeCount(app) > 0 ? <span className="mov-app-card__badge">{visibleBadgeCount(app)}</span> : null}
+                {app.referrals && (app.referrals.visits > 0 || app.referrals.whatsapp > 0) ? (
+                  <span className="mov-referral-box">
+                    ⭐ Desde Logic Lab: <b>{app.referrals.visits}</b> visitas · <b>{app.referrals.whatsapp}</b> a WhatsApp
+                  </span>
+                ) : null}
                 {/* 21/11/2026: recuadro destacado con lo mismo que ve la clienta + WhatsApp. */}
                 {app.visitStats ? (
                   <span className="mov-visit-box">

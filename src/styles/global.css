@@ -206,3 +206,31 @@ input {
 /* Recuadro destacado de visitas en QQ y Ropa (21/11/2026). */
 .mov-visit-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; margin-top: 8px; padding: 8px 10px; border: 2px solid #16a34a; border-radius: 10px; background: rgba(22, 163, 74, 0.08); font-size: 0.78rem; color: #14532d; text-align: left; }
 .mov-visit-box b { font-size: 1rem; color: #15803d; }
+
+/* Qq (27/11/2026): posible venta derivada desde la web de Logic Lab. */
+.mov-detail-item--referido {
+  border: 2px solid #d946ef;
+  background: #2e0f35;
+}
+
+.mov-detail-item--referido .mov-detail-item__label {
+  color: #f0abfc;
+}
+
+.mov-detail-item--referido .mov-detail-item__text {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.mov-referral-box {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 2px solid #d946ef;
+  border-radius: 10px;
+  background: #2e0f35;
+  color: #f5d0fe;
+  font-size: 0.85rem;
+  text-align: left;
+}
