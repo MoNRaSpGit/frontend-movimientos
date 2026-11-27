@@ -295,6 +295,45 @@ ul {
   margin-bottom: 14px;
 }
 
+/* Web de Logic Lab: lo de cada rubro */
+.mov-ranking {
+  width: 100%;
+  margin-bottom: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-surface);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mov-ranking th,
+.mov-ranking td {
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.mov-ranking thead th {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.mov-ranking th:first-child {
+  padding-left: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.mov-ranking td {
+  font-weight: 800;
+}
+
+.mov-ranking td.is-zero {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
 /* Proyectos quietos */
 .mov-section {
   display: block;

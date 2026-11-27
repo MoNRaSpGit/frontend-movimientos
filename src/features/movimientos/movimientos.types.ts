@@ -26,6 +26,9 @@ export type MovimientosAppSummary = {
   breakdown?: { label: string; count: number; kind?: MovimientosDetailItem["kind"] }[];
   // Ultimo movimiento de siempre (ISO).
   lastAt?: string | null;
+  // Totales del dia y por rubro (web de Logic Lab).
+  stats?: { label: string; value: number }[];
+  ranking?: { label: string; videos: number; completed: number; quotes: number; whatsapp: number }[];
   // El servidor no pudo leer este proyecto.
   unavailable?: boolean;
 };

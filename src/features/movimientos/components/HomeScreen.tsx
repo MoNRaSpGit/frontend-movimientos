@@ -18,6 +18,10 @@ function summaryParts(app: MovimientosAppSummary): { text: string; kind?: string
     ].filter((part) => part.value > 0);
     if (parts.length) return parts;
   }
+  const stats = (app.stats ?? []).filter((stat) => stat.value > 0);
+  if (stats.length) {
+    return stats.map((stat) => ({ text: `${stat.value} ${stat.value === 1 ? stat.label.replace(/s$/, "") : stat.label}` }));
+  }
   const busy = (app.clients ?? []).filter((client) => client.count > 0);
   if (busy.length) return busy.map((client) => ({ text: `${client.label} ${client.count}` }));
   return (app.breakdown ?? []).slice(0, MAX_PARTS).map((entry) => ({ text: `${entry.label} ${entry.count}`, kind: entry.kind }));

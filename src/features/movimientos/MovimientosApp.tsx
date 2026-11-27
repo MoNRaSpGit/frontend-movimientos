@@ -110,7 +110,9 @@ export function MovimientosApp() {
           count: 0,
           clients: knownApp.clients?.map((client) => ({ ...client, count: 0 })),
           visitStats: undefined,
-          referrals: undefined
+          referrals: undefined,
+          stats: undefined,
+          ranking: undefined
         };
     return (
       <DetailScreen
