@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { MovimientosAppSummary } from "../movimientos.types";
 import { isStale, lastSeenText, todayDayLabel } from "../movimientos.utils";
 import { DayNav } from "./DayNav";
+import { Referrals } from "./VisitStats";
 
 const MAX_PARTS = 3;
 
@@ -69,7 +70,6 @@ export function HomeScreen({ day, apps, error, newCount, onChangeDay, onOpen, on
         <ul className="mov-cards">
           {active.map((app) => {
             const fresh = newCount(app);
-            const referrals = app.referrals;
             return (
               <li key={app.key}>
                 <button type="button" className="mov-card" onClick={() => onOpen(app)}>
@@ -85,15 +85,7 @@ export function HomeScreen({ day, apps, error, newCount, onChangeDay, onOpen, on
                       </span>
                     ))}
                   </span>
-                  {referrals && referrals.whatsapp > 0 ? (
-                    <span className="mov-referral">
-                      ⭐ Posible venta tuya: <b>{referrals.whatsapp}</b> a WhatsApp
-                    </span>
-                  ) : referrals && referrals.visits > 0 ? (
-                    <span className="mov-referral">
-                      ⭐ <b>{referrals.visits}</b> desde Logic Lab
-                    </span>
-                  ) : null}
+                  <Referrals app={app} />
                 </button>
               </li>
             );

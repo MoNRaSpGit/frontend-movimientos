@@ -1,10 +1,31 @@
 import type { MovimientosAppSummary } from "../movimientos.types";
 
-// Las tiendas (QQ y Ropa): visitas del dia y, en QQ, lo que llega desde la
-// web de Logic Lab.
+// Lo que paso entre nuestras webs: llegadas desde la otra (celeste) y las
+// que terminaron en WhatsApp (magenta, posible venta).
+export function Referrals({ app }: { app: MovimientosAppSummary }) {
+  const referrals = app.referrals;
+  if (!referrals) return null;
+  const origin = app.key === "logiclab" ? "QQ Digital" : "Logic Lab";
+
+  return (
+    <>
+      {referrals.visits > 0 ? (
+        <span className="mov-arrival">
+          ➜ <b>{referrals.visits}</b> {referrals.visits === 1 ? "llegó" : "llegaron"} desde {origin}
+        </span>
+      ) : null}
+      {referrals.whatsapp > 0 ? (
+        <span className="mov-referral">
+          ⭐ Posible venta {app.key === "logiclab" ? "desde QQ Digital" : "tuya"}: <b>{referrals.whatsapp}</b> a WhatsApp
+        </span>
+      ) : null}
+    </>
+  );
+}
+
+// Numeros del dia: tiendas (QQ y Ropa) y la web de Logic Lab.
 export function VisitStats({ app }: { app: MovimientosAppSummary }) {
   const stats = app.visitStats;
-  const referrals = app.referrals;
 
   const tiles: (readonly [number, string])[] = stats
     ? [
@@ -27,11 +48,7 @@ export function VisitStats({ app }: { app: MovimientosAppSummary }) {
           ))}
         </span>
       ) : null}
-      {referrals && (referrals.visits > 0 || referrals.whatsapp > 0) ? (
-        <span className="mov-referral">
-          ⭐ Desde {app.key === "logiclab" ? "Qq" : "Logic Lab"}: <b>{referrals.visits}</b> {referrals.visits === 1 ? "visita" : "visitas"} · <b>{referrals.whatsapp}</b> a WhatsApp
-        </span>
-      ) : null}
+      <Referrals app={app} />
       {app.ranking?.length ? (
         <table className="mov-ranking">
           <thead>

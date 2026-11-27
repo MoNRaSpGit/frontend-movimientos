@@ -38,7 +38,7 @@ export type MovimientosDetailItem = {
   label: string;
   detail: string;
   // "credito": venta fiada. "referido": posible venta nuestra en Qq. Se resaltan.
-  kind?: "credito" | "referido";
+  kind?: "credito" | "referido" | "llegada";
 };
 
 export type MovimientosDetail = {

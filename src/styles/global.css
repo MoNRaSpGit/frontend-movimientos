@@ -295,6 +295,25 @@ ul {
   margin-bottom: 14px;
 }
 
+/* Llegada desde la otra web nuestra (celeste). */
+.mov-arrival {
+  display: block;
+  padding: 6px 10px;
+  border: 1px solid #22d3ee;
+  border-radius: 10px;
+  background: #083344;
+  color: #cffafe;
+  font-size: 0.85rem;
+}
+
+.mov-shell > .mov-arrival {
+  margin-bottom: 8px;
+}
+
+.mov-part--llegada {
+  color: #67e8f9;
+}
+
 /* Web de Logic Lab: lo de cada rubro */
 .mov-ranking {
   width: 100%;
@@ -474,6 +493,20 @@ ul {
 .mov-event--credito .mov-event__text,
 .mov-event--referido .mov-event__text {
   font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Llegada desde la otra web. */
+.mov-event--llegada {
+  border: 2px solid #22d3ee;
+  background: #083344;
+}
+
+.mov-event--llegada .mov-event__label {
+  color: #67e8f9;
+}
+
+.mov-event--llegada .mov-event__text {
   font-weight: 700;
 }
 
