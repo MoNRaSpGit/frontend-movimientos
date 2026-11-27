@@ -27,7 +27,7 @@ export function VisitStats({ app }: { app: MovimientosAppSummary }) {
       ) : null}
       {referrals && (referrals.visits > 0 || referrals.whatsapp > 0) ? (
         <span className="mov-referral">
-          ⭐ Desde Logic Lab: <b>{referrals.visits}</b> {referrals.visits === 1 ? "visita" : "visitas"} · <b>{referrals.whatsapp}</b> a WhatsApp
+          ⭐ Desde {app.key === "logiclab" ? "Qq" : "Logic Lab"}: <b>{referrals.visits}</b> {referrals.visits === 1 ? "visita" : "visitas"} · <b>{referrals.whatsapp}</b> a WhatsApp
         </span>
       ) : null}
     </>
