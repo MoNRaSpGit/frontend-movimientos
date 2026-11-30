@@ -54,9 +54,9 @@ export function VisitStats({ app }: { app: MovimientosAppSummary }) {
           <thead>
             <tr>
               <th>Por rubro</th>
+              <th>Eligió</th>
               <th>Video</th>
-              <th>Entero</th>
-              <th>Cotizó</th>
+              <th>Precios</th>
               <th>WA</th>
             </tr>
           </thead>
