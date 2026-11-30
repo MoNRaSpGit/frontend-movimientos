@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { getToken, login, logout, SESSION_LOST_EVENT } from "../movimientos.client";
 import { MovimientosApp } from "../MovimientosApp";
+import { disablePush } from "../movimientos.push";
+import { PushNotices } from "./PushNotices";
 
 // Sin sesion se pide la clave; con sesion, la app y "Cerrar sesión" al pie.
 export function MovimientosGate() {
@@ -56,12 +58,16 @@ export function MovimientosGate() {
   return (
     <>
       <MovimientosApp />
+      <PushNotices />
       <button
         type="button"
         className="mov-logout"
         onClick={() => {
-          void logout();
-          setIsLogged(false);
+          // Primero se dan de baja los avisos: hace falta la sesion.
+          void disablePush()
+            .catch(() => {})
+            .then(logout)
+            .then(() => setIsLogged(false));
         }}
       >
         Cerrar sesión

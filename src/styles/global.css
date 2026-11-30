@@ -621,6 +621,42 @@ ul {
   font-weight: 800;
 }
 
+.mov-push {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin: 24px 16px 8px;
+  text-align: center;
+}
+
+.mov-push p {
+  margin: 0;
+}
+
+.mov-push button {
+  min-height: 48px;
+  border-radius: 12px;
+  border: none;
+  padding: 0 20px;
+  background: var(--color-accent);
+  color: #0f1117;
+  font-weight: 800;
+}
+
+.mov-push .mov-push-off {
+  min-height: 36px;
+  background: none;
+  color: var(--color-muted);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.mov-push-note {
+  margin: 16px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
 .mov-logout {
   display: block;
   margin: 8px auto 40px;

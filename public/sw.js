@@ -2,7 +2,7 @@
 // Toma el control apenas se instala (skipWaiting + clients.claim) y sirve las
 // navegaciones network-first, asi un reload siempre trae el shell mas nuevo
 // si hay conexion -- y si no hay conexion, cae al shell cacheado.
-const SHELL_CACHE = "movimientos-shell-v1";
+const SHELL_CACHE = "movimientos-shell-v2";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -16,6 +16,39 @@ self.addEventListener("activate", (event) => {
         keys.filter((key) => key.startsWith("movimientos-") && key !== SHELL_CACHE).map((key) => caches.delete(key))
       );
       await self.clients.claim();
+    })()
+  );
+});
+
+// Aviso que manda el servidor: se muestra y marca el icono, con la app cerrada.
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data.json();
+  } catch {
+    // Sin datos legibles igual se avisa.
+  }
+  event.waitUntil(
+    Promise.all([
+      self.registration.showNotification(data.title || "Movimientos", {
+        body: data.body || "",
+        tag: data.tag,
+        icon: "icon-192.png",
+        badge: "badge-96.png"
+      }),
+      self.navigator.setAppBadge ? self.navigator.setAppBadge(data.badge || 1).catch(() => {}) : null
+    ])
+  );
+});
+
+// Tocar el aviso abre (o trae al frente) la app.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const open = windows.find((client) => client.url.startsWith(self.registration.scope));
+      return open ? open.focus() : self.clients.openWindow(self.registration.scope);
     })()
   );
 });

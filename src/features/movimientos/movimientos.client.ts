@@ -44,8 +44,12 @@ export async function logout() {
   await fetch(buildUrl("/logout"), { method: "POST", headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
 }
 
-async function request<T>(path: string): Promise<T> {
-  const response = await fetch(buildUrl(path), { headers: { Authorization: `Bearer ${getToken()}` } });
+async function request<T>(path: string, body?: unknown): Promise<T> {
+  const response = await fetch(buildUrl(path), {
+    method: body === undefined ? "GET" : "POST",
+    headers: { Authorization: `Bearer ${getToken()}`, ...(body === undefined ? {} : { "Content-Type": "application/json" }) },
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
 
   if (response.status === 401) {
     setToken("");
@@ -56,6 +60,24 @@ async function request<T>(path: string): Promise<T> {
   }
 
   return response.json() as Promise<T>;
+}
+
+// Avisos en el celular.
+export function fetchPushStatus() {
+  return request<{ publicKey: string; unseen: number }>("/push/status");
+}
+
+export function savePushSubscription(subscription: PushSubscription) {
+  const { endpoint, keys } = subscription.toJSON();
+  return request("/push/subscribe", { endpoint, keys });
+}
+
+export function removePushSubscription(endpoint: string) {
+  return request("/push/unsubscribe", { endpoint });
+}
+
+export function sendTestPush() {
+  return request<{ devices: number }>("/push/test", {});
 }
 
 // date (YYYY-MM-DD): resumen de ese dia; sin date, hoy.
