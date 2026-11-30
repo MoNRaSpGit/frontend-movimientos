@@ -563,6 +563,74 @@ ul {
   color: #86efac;
 }
 
+/* Mensaje dejado en la web. */
+.mov-event--mensaje {
+  border: 2px solid #fb923c;
+  background: #33200d;
+}
+
+.mov-event--mensaje .mov-event__label {
+  color: #fdba74;
+}
+
+.mov-event--mensaje .mov-event__text {
+  white-space: pre-wrap;
+}
+
+.mov-event__reply {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #06301a;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Ingreso */
+.mov-login {
+  display: grid;
+  gap: 12px;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 64px 20px;
+}
+
+.mov-login h1 {
+  margin: 0 0 8px;
+}
+
+.mov-login input,
+.mov-login button {
+  min-height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  padding: 0 14px;
+  background: var(--color-surface);
+  font-size: 1.05rem;
+}
+
+.mov-login button {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #0f1117;
+  font-weight: 800;
+}
+
+.mov-logout {
+  display: block;
+  margin: 8px auto 40px;
+  min-height: 40px;
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  text-decoration: underline;
+}
+
 /* Estados */
 .mov-empty {
   display: grid;

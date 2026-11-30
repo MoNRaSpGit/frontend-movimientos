@@ -5,9 +5,52 @@ function buildUrl(path: string) {
   return `${API_BASE_URL}/api/v1/movimientos${path}`;
 }
 
-async function request<T>(path: string): Promise<T> {
-  const response = await fetch(buildUrl(path));
+// (30/11/2026) Movimientos pide clave. La sesion queda en este aparato hasta
+// tocar "Cerrar sesion".
+const TOKEN_KEY = "movimientos-sesion";
+export const SESSION_LOST_EVENT = "movimientos-sin-sesion";
 
+export function getToken() {
+  try {
+    return window.localStorage.getItem(TOKEN_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function setToken(token: string) {
+  try {
+    if (token) window.localStorage.setItem(TOKEN_KEY, token);
+    else window.localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // Sin almacenamiento habra que volver a entrar.
+  }
+}
+
+export async function login(password: string) {
+  const response = await fetch(buildUrl("/login"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password })
+  });
+  const data = (await response.json().catch(() => ({}))) as { token?: string; message?: string };
+  if (!response.ok || !data.token) throw new Error(data.message || "No se pudo entrar.");
+  setToken(data.token);
+}
+
+export async function logout() {
+  const token = getToken();
+  setToken("");
+  await fetch(buildUrl("/logout"), { method: "POST", headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
+}
+
+async function request<T>(path: string): Promise<T> {
+  const response = await fetch(buildUrl(path), { headers: { Authorization: `Bearer ${getToken()}` } });
+
+  if (response.status === 401) {
+    setToken("");
+    window.dispatchEvent(new Event(SESSION_LOST_EVENT));
+  }
   if (!response.ok) {
     throw new Error("No se pudo cargar la información.");
   }

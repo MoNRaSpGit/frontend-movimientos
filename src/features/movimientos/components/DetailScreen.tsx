@@ -131,6 +131,23 @@ export function DetailScreen({ app, day, clientKey, onChangeDay, onChangeClient,
               {item.steps ? <span className="mov-event__more">{openKey === key ? "Ocultar ▴" : "Ver paso a paso ▾"}</span> : null}
             </span>
           );
+          if (item.phone) {
+            // Uruguayo (099...) -> 598 99...
+            const digits = item.phone.replace(/\D/g, "");
+            const international = digits.startsWith("0") ? `598${digits.slice(1)}` : digits;
+            return (
+              <li key={key} className={className}>
+                {time}
+                <span className="mov-event__body">
+                  <span className="mov-event__label">{item.label}</span>
+                  <span className="mov-event__text">{item.detail}</span>
+                  <a className="mov-event__reply" href={`https://wa.me/${international}`} target="_blank" rel="noopener">
+                    Responder al {item.phone}
+                  </a>
+                </span>
+              </li>
+            );
+          }
           if (!item.steps) {
             return (
               <li key={key} className={className}>
