@@ -31,6 +31,8 @@ export function DetailScreen({ app, day, clientKey, onChangeDay, onChangeClient,
   const [items, setItems] = useState<MovimientosDetailItem[] | null>(null);
   const [error, setError] = useState("");
   const [action, setAction] = useState("");
+  // Persona abierta (queda abierta aunque la lista se refresque).
+  const [openKey, setOpenKey] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -118,15 +120,44 @@ export function DetailScreen({ app, day, clientKey, onChangeDay, onChangeClient,
       ) : null}
 
       <ul className="mov-timeline">
-        {visible.map((item, index) => (
-          <li key={`${item.time}-${index}`} className={item.kind ? `mov-event mov-event--${item.kind}` : "mov-event"}>
-            <span className="mov-event__time">{item.time.replace(/\s*([ap])\.\s*m\./, " $1m")}</span>
+        {visible.map((item, index) => {
+          const key = item.key ?? `${item.time}-${index}`;
+          const className = item.kind ? `mov-event mov-event--${item.kind}` : "mov-event";
+          const time = <span className="mov-event__time">{item.time.replace(/\s*([ap])\.\s*m\./, " $1m")}</span>;
+          const body = (
             <span className="mov-event__body">
               <span className="mov-event__label">{item.label}</span>
               {item.detail ? <span className="mov-event__text">{item.detail}</span> : null}
+              {item.steps ? <span className="mov-event__more">{openKey === key ? "Ocultar ▴" : "Ver paso a paso ▾"}</span> : null}
             </span>
-          </li>
-        ))}
+          );
+          if (!item.steps) {
+            return (
+              <li key={key} className={className}>
+                {time}
+                {body}
+              </li>
+            );
+          }
+          return (
+            <li key={key} className="mov-person">
+              <button type="button" className={className} aria-expanded={openKey === key} onClick={() => setOpenKey(openKey === key ? "" : key)}>
+                {time}
+                {body}
+              </button>
+              {openKey === key ? (
+                <ol className="mov-steps">
+                  {item.steps.map((step, position) => (
+                    <li key={position} className={step.strong ? "is-strong" : ""}>
+                      <span>{step.time}</span>
+                      {step.text}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

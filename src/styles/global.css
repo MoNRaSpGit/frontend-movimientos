@@ -510,6 +510,59 @@ ul {
   font-weight: 700;
 }
 
+/* Persona que hizo algo en la web: resaltada, se abre con su paso a paso. */
+.mov-person > button {
+  width: 100%;
+  text-align: left;
+}
+
+.mov-event--accion {
+  border: 2px solid #4ade80;
+  background: #0f2e1c;
+}
+
+.mov-event--accion .mov-event__label {
+  color: #86efac;
+}
+
+.mov-event--accion .mov-event__text,
+.mov-person .mov-event__text {
+  font-weight: 700;
+}
+
+.mov-event__more {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  color: var(--color-muted);
+}
+
+.mov-steps {
+  margin: 4px 0 0;
+  padding: 4px 0 4px 14px;
+  list-style: none;
+  border-left: 2px solid var(--color-border);
+}
+
+.mov-steps li {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 0.92rem;
+}
+
+.mov-steps li span {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mov-steps li.is-strong {
+  font-weight: 800;
+  color: #86efac;
+}
+
 /* Estados */
 .mov-empty {
   display: grid;
