@@ -199,6 +199,10 @@ ul {
   color: var(--color-warn);
 }
 
+.mov-part--pago {
+  color: #4ade80;
+}
+
 .mov-part--referido {
   color: #f0abfc;
 }
@@ -479,6 +483,21 @@ ul {
 
 .mov-event--credito .mov-event__label {
   color: var(--color-warn);
+}
+
+/* Pago de cuenta corriente (verde): el reves del credito (ambar). */
+.mov-event--pago {
+  border: 2px solid #22c55e;
+  background: #0d2e1a;
+}
+
+.mov-event--pago .mov-event__label {
+  color: #4ade80;
+}
+
+.mov-event--pago .mov-event__text {
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .mov-event--referido {

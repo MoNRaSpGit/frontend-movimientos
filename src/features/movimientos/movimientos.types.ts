@@ -38,7 +38,7 @@ export type MovimientosDetailItem = {
   label: string;
   detail: string;
   // "credito": venta fiada. "referido": posible venta nuestra en Qq. Se resaltan.
-  kind?: "credito" | "referido" | "llegada" | "accion" | "mensaje";
+  kind?: "credito" | "pago" | "referido" | "llegada" | "accion" | "mensaje";
   // Mensaje de la web: WhatsApp para responder.
   phone?: string;
   // Paso a paso de una persona (web de Logic Lab): se abre al tocar.
